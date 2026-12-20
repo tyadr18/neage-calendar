@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>値上げカレンダー｜2027年1月・2月の値上げ一覧</title>
+<meta name="description" content="食品・日用品・サービスの値上げ実施日を月別に一覧。2027年1月は食品1,620品目、2月は1,725品目の値上げが判明（帝国データバンク2026年11月30日発表）。">
+<link rel="canonical" href="https://tyadr18.github.io/neage-calendar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="値上げカレンダー｜2027年1月・2月の値上げ一覧">
+<meta property="og:description" content="食品・日用品・サービスの値上げ実施日を月別に一覧。">
+<meta property="og:url" content="https://tyadr18.github.io/neage-calendar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--paper:#ffffff; --ink:#141310; --ink2:#4c4a44; --ink3:#8a877e;
+--rule:#141310; --rule-soft:#d8d5cc; --rule-faint:#eceae2;
+--accent:#a8321e; --accent-soft:#f7ece8; --wash:#f6f5f0;
+--serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+--sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+:root{--paper:#161513;--ink:#ece9e0;--ink2:#b6b2a6;--ink3:#7e7a6e;--rule:#ece9e0;--rule-soft:#3a382f;--rule-faint:#26241e;--accent:#e0684e;--accent-soft:#2c1d18;--wash:#1d1c18;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ── dateline + nav ── */
+.dateline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0 10px;
+font-size:12px;color:var(--ink2);letter-spacing:.04em}
+.dateline b{color:var(--ink);font-weight:700}
+.toprule{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);height:5px}
+nav.main{display:flex;gap:0;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+nav.main a{text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px 11px 0;margin-right:16px;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{color:var(--accent)}
+nav.main a:first-child{color:var(--accent)}
+
+/* ── lead ── */
+.lead{padding:34px 0 26px;border-bottom:1px solid var(--rule)}
+.lead>.kicker{font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--accent);margin:0 0 12px}
+.lead h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.4vw,54px);line-height:1.28;margin:0 0 16px;letter-spacing:.01em}
+.lead h1>.red{color:var(--accent)}
+.lead p.dek{font-size:16px;line-height:1.9;color:var(--ink2);max-width:46em;margin:0}
+.lead p.dek b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--rule-soft)}
+.stat{padding:14px 18px 4px 0}
+.stat+.stat{border-left:1px solid var(--rule-soft);padding-left:18px}
+.stat>.v{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+.stat>.v small{font-size:.45em;font-weight:700;margin-left:2px}
+.stat>.l{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.55}
+
+/* ── layout ── */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;padding:8px 0 0}
+.rail{border-left:1px solid var(--rule-soft);padding-left:28px}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:0}.rail{border-left:0;padding-left:0}}
+
+/* ── section heads ── */
+.sec{padding:30px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--rule);padding-bottom:8px;margin-bottom:4px}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(21px,3vw,27px);margin:0;line-height:1.35}
+.sec-head>.sub{font-size:12.5px;color:var(--ink2)}
+.sec-head>.count{margin-left:auto;font-size:12.5px;color:var(--ink2)}
+.sec p.note{font-size:13px;color:var(--ink2);margin:10px 0 4px;line-height:1.8}
+
+/* ── filters ── */
+.filters{position:sticky;top:0;background:var(--paper);z-index:5;padding:14px 0 12px;border-bottom:1px solid var(--rule-soft)}
+.filters>.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);
+font-size:13px;font-weight:700;padding:0 15px;min-height:38px;border-radius:999px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search input{font-family:var(--sans);font-size:14px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink3);
+padding:8px 2px;min-height:38px;width:170px;border-radius:0}
+.search input::placeholder{color:var(--ink3)}
+.sortbtn{appearance:none;border:0;background:none;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink2);
+cursor:pointer;min-height:38px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.sortbtn:hover{color:var(--accent)}
+@media(max-width:640px){.search{margin-left:0;width:100%}.search input{flex:1}}
+
+/* ── listing rows ── */
+.colhead,.item{display:grid;grid-template-columns:92px minmax(0,1fr) 128px 74px;gap:16px;align-items:baseline}
+.colhead{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);padding:12px 0 6px;border-bottom:1px solid var(--rule-soft)}
+.colhead>.r,.item>.rate{text-align:right}
+.item{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule-faint);
+font-family:var(--sans);color:var(--ink);padding:13px 0;cursor:pointer}
+.item:hover{background:var(--wash)}
+.item>.date{font-size:13px;font-weight:700;white-space:nowrap}
+.item>.date small{display:block;font-size:11px;font-weight:400;color:var(--ink3);letter-spacing:.02em}
+.item .co{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.45}
+.item .what{font-size:13.5px;color:var(--ink2);line-height:1.65;margin-top:1px}
+.item>.rate{font-family:var(--serif);font-weight:900;font-size:16px;line-height:1.4}
+.more{display:inline-block;margin-left:10px;font-size:11.5px;font-weight:700;color:var(--accent);border-bottom:1px solid var(--accent);white-space:nowrap}
+.item>.rate.hot{color:var(--accent)}
+.item>.rate small{display:block;font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink3)}
+.item>.cat{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink2);border:1px solid var(--rule-soft);
+padding:2px 0;text-align:center;white-space:nowrap}
+.detail{display:none;border-bottom:1px solid var(--rule-soft);background:var(--wash);padding:14px 16px;font-size:13.5px;color:var(--ink2);line-height:1.85}
+.detail.open{display:block}
+.detail a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1px solid var(--accent);padding:6px 0}
+.empty{padding:26px 0;color:var(--ink2);font-size:14px;border-bottom:1px solid var(--rule-faint)}
+@media(max-width:640px){
+.colhead{display:none}
+.item{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:14px 0}
+.item>.cat{display:none}
+.item .co{font-size:15.5px}
+.item>.rate{font-size:15px}
+.stats{grid-template-columns:1fr 1fr}
+.stat:nth-child(3){border-left:0;padding-left:0}
+.stat{padding-top:12px}
+}
+
+/* ── rail ── */
+.rail>.sec{padding-top:30px}
+.rank{list-style:none;margin:0;padding:0;counter-reset:rk}
+.rank li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:baseline;
+padding:11px 0;border-bottom:1px solid var(--rule-faint)}
+.rank .no{font-family:var(--serif);font-weight:900;font-size:19px;color:var(--ink3)}
+.rank li:nth-child(-n+3).no{color:var(--accent)}
+.rank .co{font-weight:700;font-size:14px;line-height:1.5}
+.rank .what{font-size:12px;color:var(--ink2);line-height:1.6}
+.rank .rate{font-family:var(--serif);font-weight:900;font-size:16px;color:var(--accent);white-space:nowrap}
+.rank .when{font-size:11px;color:var(--ink3);text-align:right}
+.ad{border:1px solid var(--rule-soft);margin:30px 0 6px;padding:10px 12px 22px;text-align:center}
+.ad>.tag{font-size:10.5px;letter-spacing:.3em;color:var(--ink3);display:block;text-align:left;margin-bottom:14px}
+.ad>.box{font-size:12px;color:var(--ink3);line-height:1.7}
+.ad.wide{margin:34px 0 0;padding-bottom:30px}
+
+/* ── chart ── */
+.chart{padding:18px 0 4px}
+.chart svg{width:100%;height:auto;display:block}
+.chart>.cap{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.7}
+
+/* ── footer ── */
+footer{margin-top:44px;border-top:3px double var(--rule);padding:22px 0 40px}
+footer h3{font-family:var(--serif);font-size:15px;margin:0 0 10px}
+footer p,footer li{font-size:12.5px;color:var(--ink2);line-height:1.9}
+footer ul{margin:0 0 14px;padding-left:18px}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-soft);padding:4px 0;display:inline-block}
+.colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--rule-soft);
+margin-top:18px;padding-top:14px;font-size:12px;color:var(--ink3)}
+.fade{animation:fade.7s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="dateline">
+<span><b>2026年12月20日</b>　日曜日</span>
+<span>価格改定・実施日一覧　／　最終更新 2026年12月20日</span>
+</div>
+<div class="toprule" aria-hidden="true"></div>
+<nav class="main" aria-label="ページ内目次">
+<a href="#jan">2027年1月の値上げ</a>
+<a href="#feb">2月の値上げ</a>
+<a href="#dec">今月（12月）</a>
+<a href="#ranking">値上げ率ランキング</a>
+<a href="#trend">月別推移</a>
+</nav>
+
+<header class="lead fade">
+<p class="kicker">値 上 げ カ レ ン ダ ー</p>
+<h1>年明け、パン<span class="red">1,010品目</span>が上がる。<br>1月1,620品目、2月1,725品目。</h1>
+<p class="dek">食品の値上げは年明けに集中する。帝国データバンクの集計（2026年11月30日発表）では、2027年1月は<b>1,620品目</b>、2月は<b>1,725品目</b>の値上げが判明し、4月までの合計は<b>4,144品目</b>と前年同時期の約4倍のペースだ。1月はパンと乳製品、2月は調味料と冷凍食品が中心になる。実施日順に、各社の発表を一覧する。</p>
+<div class="stats num">
+<div class="stat"><div class="v">1,620<small>品目</small></div><div class="l">2027年1月の食品値上げ<br>うちパン1,010品目</div></div>
+<div class="stat"><div class="v">1,725<small>品目</small></div><div class="l">2027年2月の食品値上げ<br>加工食品1,109・調味料430</div></div>
+<div class="stat"><div class="v">20,368<small>品目</small></div><div class="l">2026年の食品値上げ累計<br>2年連続で2万品目超え</div></div>
+<div class="stat"><div class="v">167<small>品目</small></div><div class="l">今月12月の食品値上げ<br>平均値上げ率は11％</div></div>
+</div>
+</header>
+
+<div class="filters" role="group" aria-label="カテゴリで絞り込む">
+<div class="row" id="chips">
+<button class="chip" data-cat="all" aria-pressed="true">すべて</button>
+<button class="chip" data-cat="食品" aria-pressed="false">食品</button>
+<button class="chip" data-cat="日用品" aria-pressed="false">日用品</button>
+<button class="chip" data-cat="外食" aria-pressed="false">外食</button>
+<button class="chip" data-cat="公共料金" aria-pressed="false">公共料金</button>
+<button class="chip" data-cat="その他" aria-pressed="false">その他</button>
+<span class="search">
+<input id="q" type="search" placeholder="会社名・品目で検索" aria-label="会社名・品目で検索">
+<button class="sortbtn" id="sortBtn" type="button">値上げ率順に並べる</button>
+</span>
+</div>
+</div>
+
+<div class="cols">
+<main id="lists"></main>
+
+<aside class="rail">
+<section class="sec" id="ranking">
+<div class="sec-head"><h2>値上げ率ランキング</h2></div>
+<p class="note">12月〜2月の発表分から、改定率の上限が大きい順。率は出荷・納品価格ベースが中心で、店頭価格とは一致しない。</p>
+<ol class="rank num" id="rankList"></ol>
+</section>
+
+<div class="ad" aria-label="広告枠">
+<span class="tag">広 告</span>
+<div class="box">スポンサーリンク</div>
+</div>
+
+<section class="sec" id="trend">
+<div class="sec-head"><h2>月別推移</h2><span class="sub">食品の値上げ品目数</span></div>
+<div class="chart">
+<svg id="chart" viewBox="0 0 320 190" role="img" aria-label="2026年1月から2027年4月までの月別値上げ品目数の棒グラフ。2026年9月が4,965品目で最多、2027年1月1,620品目、2月1,725品目。"></svg>
+<p class="cap">2026年は9月（4,965品目）を頂点に下半期へ集中。12月は167品目と小康状態だが、年明け1〜2月に再び1,600品目を超える。出典：帝国データバンク（2026年11月30日発表）。2027年は4月までの判明分。</p>
+</div>
+</section>
+</aside>
+</div>
+
+<div class="ad wide" aria-label="広告枠">
+<span class="tag">広 告</span>
+<div class="box">スポンサーリンク</div>
+</div>
+
+<footer>
+<h3>出典・注記</h3>
+<ul>
+<li>品目数の集計：帝国データバンク「食品主要195社」価格改定動向調査 ― 2026年12月／2027年（2026年11月30日発表）<br>
+<a href="https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/8734a53a905d43f0ae39cedce614f574/20261130_%E4%BE%A1%E6%A0%BC%E6%94%B9%E5%AE%9A%E6%8B%95%E5%90%91%E8%AA%BF%E6%9F%BB%EF%BC%882026%E5%B9%B412%E6%9C%8C%EF%BC%89.pdf" target="_blank" rel="noopener">帝国データバンク 調査レポート（PDF）</a></li>
+<li>各社の対象・改定率は、各社発表を報じた下記の集計記事で確認した。実施日は「出荷分」「納品分」などメーカー側の基準日で、店頭の値札が変わる日は店の在庫により前後する。</li>
+<li><a href="https://menslog.net/2026/12/07/neage-ichiran-2026/" target="_blank" rel="noopener">2026年の値上げ一覧と2027年1月に上がるもの</a>／
+<a href="https://neage-tracker.com/calendar/2027-01/" target="_blank" rel="noopener">2027年1月の値上げ一覧（実施日カレンダー）</a>／
+<a href="https://neage-tracker.com/calendar/2026-12/" target="_blank" rel="noopener">2026年12月の値上げ一覧</a></li>
+<li><a href="https://papamamamoney.com/trend/2027-january-price-increase/" target="_blank" rel="noopener">2027年1月 値上げ一覧｜食品・日用品</a>／
+<a href="https://tinpanblog.com/february-2027-price-hike-nagatanien-nissui-yamamori-toyo-suisan-tdb-285-items-guide/" target="_blank" rel="noopener">2027年2月値上げ カゴメ・永谷園・ニッスイ</a>／
+<a href="https://neage-radar.com/monthly/2027-01" target="_blank" rel="noopener">2027年1月の値上げ一覧</a></li>
+<li>掲載は2026年12月20日時点で確認できた主な発表分で、全国の値上げを網羅したものではない。今後の発表で品目数は増える見込み。</li>
+</ul>
+<div class="colophon">
+<span>値上げカレンダー ― 実施日で引く価格改定一覧</span>
+<span class="num">2026.12.20 更新</span>
+</div>
+</footer>
+</div>
+
+<script>
+var SRC = {
+jan: {label:"2027年1月の値上げ一覧（実施日カレンダー）", url:"https://neage-tracker.com/calendar/2027-01/"},
+jan2:{label:"2027年1月 値上げ一覧｜食品・日用品", url:"https://papamamamoney.com/trend/2027-january-price-increase/"},
+dec: {label:"2026年12月の値上げ一覧（実施日カレンダー）", url:"https://neage-tracker.com/calendar/2026-12/"},
+feb: {label:"2027年2月値上げ カゴメ・永谷園・ニッスイ", url:"https://tinpanblog.com/february-2027-price-hike-nagatanien-nissui-yamamori-toyo-suisan-tdb-285-items-guide/"},
+proc:{label:"加工食品の値上げ一覧（2027年4月分まで）", url:"https://neage-tracker.com/category/processed-food/"},
+year:{label:"2026年の値上げ一覧と2027年1月に上がるもの", url:"https://menslog.net/2026/12/07/neage-ichiran-2026/"},
+calbee:{label:"カルビー「価格改定に関するお知らせ」（2026年11月25日）", url:"https://www.calbee.co.jp/news/pdf/4296-22291.pdf"},
+sankei:{label:"産経ニュース「2027年の値上げ、ガスと宅配に注目」", url:"https://www.sankei.com/pressrelease/prtimes/SOUTSD6CHZLU3BSCM6JN2FA43E/"}
+};
+/* max: 改定率の上限(%)。金額改定・非公表は null */
+var DATA = [
+/* ── 2026年12月 ── */
+{m:"2026-12",d:"12月1日",basis:"納品分",co:"味の素",what:"家庭用製品37品種（「味の素」「アジシオ」「瀬戸のほんじお」など）",rate:"約5〜15％",max:15,cat:"食品",src:"dec"},
+{m:"2026-12",d:"12月1日",basis:"納品分",co:"味の素",what:"マヨネーズ類21品種（家庭用・業務用）",rate:"約6〜10％",max:10,cat:"食品",src:"dec"},
+{m:"2026-12",d:"12月1日",basis:"出荷分",co:"明治",what:"ザバス プロテイン飲料22品",rate:"約6〜11％",max:11,cat:"食品",src:"dec"},
+{m:"2026-12",d:"12月1日",basis:"納品分",co:"カバヤ食品",what:"タフグミ各種・塩分チャージタブレッツ",rate:"約3〜9％",max:9,cat:"食品",src:"dec"},
+{m:"2026-12",d:"12月1日",basis:"出荷分",co:"ロート製薬",what:"目薬45品目・コンタクトレンズケア用品6品目",rate:"約5〜21％",max:21,cat:"日用品",src:"dec"},
+{m:"2026-12",d:"12月1日",basis:"利用分",co:"NTTドコモ",what:"旧料金プラン・ahamoなどの月額料金",rate:"月額＋110〜550円",max:null,cat:"その他",src:"dec"},
+{m:"2026-12",d:"12月〜",basis:"利用分",co:"SoftBank 光・Air",what:"月額料金",rate:"月額＋330円",max:null,cat:"その他",src:"year"},
+{m:"2026-12",d:"12月14日",basis:"利用分",co:"NTTドコモ",what:"mopera U シンプルプラン／Uスタンダードプラン",rate:"＋50％",max:50,cat:"その他",src:"dec"},
+{m:"2026-12",d:"12月19日",basis:"納品分",co:"ニップン／日清製粉ウェルナ",what:"業務用小麦粉（25kg当たり）",rate:"＋240〜395円",max:null,cat:"食品",src:"proc"},
+/* ── 2027年1月 ── */
+{m:"2027-01",d:"1月1日",basis:"出荷分",co:"山崎製パン",what:"食パン・菓子パン・和洋菓子276品。食パンは平均6.2％、菓子パン平均4.3％",rate:"平均4.7％",max:6.2,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"フジパン",what:"食パン・食卓パン・菓子パン・惣菜パン・和洋菓子",rate:"平均5.5％",max:5.5,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"敷島製パン",what:"「超熟」などパン・菓子類約180品目",rate:"約2〜5％",max:5,cat:"食品",src:"year"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"第一屋製パン",what:"食パン・菓子パン・和洋菓子",rate:"平均4.8％",max:4.8,cat:"食品",src:"year"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"木村屋總本店",what:"菓子パン・ドーナツ・和洋菓子",rate:"4.2〜4.7％",max:4.7,cat:"食品",src:"year"},
+{m:"2027-01",d:"1月1日",basis:"出荷分",co:"明治",what:"チーズ20品（約4〜8％）・バター／油脂類14品（約3〜9％）・アイス24品（約5〜12％）",rate:"約3〜12％",max:12,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"大塚食品",what:"「ボンカレー」「マイサイズ」などレトルト41品目。「クリスタルガイザー700ml」は149円→165円（税別）",rate:"3.3〜13.7％",max:13.7,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"ポッカサッポロ",what:"「キレートレモン」など飲料55品",rate:"約9〜15％",max:15,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"出荷分",co:"不二家",what:"ネクター・レモンスカッシュなど飲料7品",rate:"約7〜14％",max:14,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"出荷分",co:"ピエトロ",what:"ドレッシング10品",rate:"3.8〜10.0％",max:10,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"納品分",co:"理研ビタミン",what:"リケンのノンオイル 190ml・380ml 計13品",rate:"5.3〜6.2％",max:6.2,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月1日",basis:"出荷分",co:"藤原製麺",what:"乾麺（小売価格ベース）",rate:"3〜18％",max:18,cat:"食品",src:"proc"},
+{m:"2027-01",d:"1月1日",basis:"出荷分",co:"参天製薬",what:"「サンテFX」「ソフトサンティア」など18品目",rate:"改定率 非公表",max:null,cat:"日用品",src:"jan"},
+{m:"2027-01",d:"1月1日",basis:"届出運賃",co:"佐川急便",what:"飛脚宅配便・飛脚ラージサイズ宅配便。航空便などは平均約2.7％",rate:"平均約13.8％",max:13.8,cat:"その他",src:"jan"},
+{m:"2027-01",d:"1月1日",basis:"利用分",co:"KDDI（auひかり）",what:"対象プランの月額料金（auひかりプラスは対象外）",rate:"月額＋330円",max:null,cat:"その他",src:"jan"},
+{m:"2027-01",d:"1月4日",basis:"納品分",co:"日清製粉ウェルナ",what:"家庭用小麦粉（約1〜9％）・ミックス類（約1〜14％）・乾麺（約1〜4％）",rate:"約1〜14％",max:14,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月4日",basis:"納品分",co:"ニップン",what:"家庭用小麦粉（約3〜6％）・ミックス（約2〜5％）・乾麺など（約4％）",rate:"約2〜6％",max:6,cat:"食品",src:"jan2"},
+{m:"2027-01",d:"1月4日",basis:"納品分",co:"昭和産業",what:"家庭用小麦粉・プレミックス・乾麺",rate:"約1〜5％",max:5,cat:"食品",src:"proc"},
+{m:"2027-01",d:"1月14日",basis:"店舗・EC",co:"資生堂（SHISEIDO）",what:"クリーム・美容液・パウダー・洗顔料など一部商品",rate:"商品別に改定",max:null,cat:"日用品",src:"jan2"},
+/* ── 2027年2月 ── */
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"カゴメ",what:"トマトケチャップ・トマトジュースなど計409品目。家庭用食品は最大13.1％、飲料は最大14.6％",rate:"最大14.6％",max:14.6,cat:"食品",src:"feb"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"ニッスイ",what:"家庭用冷凍食品・練り製品・缶詰／びん詰",rate:"約2〜25％",max:25,cat:"食品",src:"feb"},
+{m:"2027-02",d:"2月1日",basis:"店着分",co:"紀文食品",what:"スリミ製品（水産練り製品）・惣菜製品の一部",rate:"約3〜20％",max:20,cat:"食品",src:"proc"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"ウミオス（旧マルハニチロ）",what:"冷凍食品・すりみ商品・缶詰・フリーズドライ",rate:"約5〜29％",max:29,cat:"食品",src:"proc"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"ハウス食品",what:"即席袋麺・マロニー・穀物ご飯の素 20品。「マロニーちゃん180」は371円→427円",rate:"7.4〜24.2％",max:24.2,cat:"食品",src:"proc"},
+{m:"2027-02",d:"2月1日",basis:"出荷分",co:"森永製菓",what:"ハイチュウ・チョコモナカジャンボなど菓子・食品・冷菓・健康 75品",rate:"約3〜16％",max:16,cat:"食品",src:"proc"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"永谷園",what:"お茶づけ・みそ汁・ふりかけなど市販用39品ほか",rate:"2.8〜16.2％",max:16.2,cat:"食品",src:"feb"},
+{m:"2027-02",d:"2月1日",basis:"出荷分",co:"ヤマモリ",what:"「ストレートつゆ」シリーズ9品",rate:"約10〜15％",max:15,cat:"食品",src:"feb"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"東洋水産",what:"市販用・業務用の冷凍食品（一部商品を除く）",rate:"市販用 約5〜6％",max:6,cat:"食品",src:"feb"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"一正蒲鉾",what:"水産練製品・惣菜類",rate:"約3〜18％",max:18,cat:"食品",src:"proc"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"アサヒグループ食品",what:"和光堂・ディアナチュラなどベビー・サプリ・シニア商品の一部",rate:"約2〜22％",max:22,cat:"食品",src:"proc"},
+{m:"2027-02",d:"2月1日",basis:"出荷分",co:"明治",what:"レトルトカレー6品",rate:"約12％",max:12,cat:"食品",src:"year"},
+{m:"2027-02",d:"2月1日",basis:"納品分",co:"カルビー",what:"ポテトチップス「ピザポテト BIG」・堅あげポテト BIG 3品（店頭想定改定率）",rate:"6％程度",max:6,cat:"食品",src:"calbee"},
+/* ── 2027年3月（予告） ── */
+{m:"2027-03",d:"3月1日",basis:"納品分",co:"キッコーマン",what:"デルモンテ トマト調味料38品・飲料13品、キッコーマンソース7品",rate:"5〜15％程度",max:15,cat:"食品",src:"proc"},
+{m:"2027-03",d:"3月1日",basis:"出荷分",co:"藤原製麺",what:"乾燥袋ラーメン・生ラーメン・生そば・茹うどんなど",rate:"2〜23％",max:23,cat:"食品",src:"proc"},
+{m:"2027-03",d:"4月〜",basis:"5月請求分",co:"坂戸、鶴ヶ島水道企業団",what:"水道料金（鶴ヶ島市ほか）",rate:"平均36.33％",max:36.33,cat:"公共料金",src:"sankei"}
+];
+
+var MONTHS = [
+{id:"jan", key:"2027-01", title:"2027年1月 値上げ一覧", sub:"食品1,620品目（うちパン1,010品目）", note:"輸入小麦の政府売渡価格が10月に12.0％引き上げられた影響で、製パン各社が1月1日にそろって改定する。明治のチーズ・バター・アイス、大塚食品のボンカレー、ポッカサッポロの飲料も同日。食品以外では佐川急便とauひかりが上がる。"},
+{id:"feb", key:"2027-02", title:"2027年2月 値上げ一覧", sub:"食品1,725品目（加工食品1,109・調味料430）", note:"カゴメのケチャップ・トマトジュース、ニッスイ・紀文・ウミオスの練り製品と冷凍食品、ハウス食品のマロニーなど、調味料と加工食品が中心。改定率は2月分が1月分より大きいものが多い。"},
+{id:"dec", key:"2026-12", title:"2026年12月 値上げ一覧", sub:"食品167品目・平均11％", note:"12月は調味料が中心で品目数は少なめ。味の素の家庭用調味料とマヨネーズ、明治ザバス、カバヤのタフグミが12月1日から。日用品ではロート製薬の目薬、通信ではドコモの旧プランが上がった。"},
+{id:"mar", key:"2027-03", title:"2027年3月以降 値上げ予告", sub:"3月の食品は329品目が判明", note:"3月分は現時点で判明分のみ。キッコーマンのデルモンテと藤原製麺の袋ラーメンなどが発表済み。公共料金では、坂戸、鶴ヶ島水道企業団が4月から水道料金を平均36.33％上げる予定（新料金は5月請求分から）。外食は、確認できた値上げ発表がまだない。"}
+];
+
+var state = {cat:"all", q:"", sortRate:false};
+var listsEl = document.getElementById("lists");
+
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function matches(it){
+if(state.cat!=="all" && it.cat!==state.cat) return false;
+if(state.q){
+var hay = it.co+" "+it.what+" "+it.cat;
+if(hay.indexOf(state.q)===-1) return false;
+}
+return true;
+}
+
+function render(){
+var html = "";
+MONTHS.forEach(function(mo){
+var items = DATA.filter(function(it){return it.m===mo.key && matches(it);});
+if(state.sortRate){
+items = items.slice().sort(function(a,b){return (b.max||-1)-(a.max||-1);});
+}
+html += '<section class="sec" id="'+mo.id+'">'
++ '<div class="sec-head"><h2>'+mo.title+'</h2><span class="sub">'+mo.sub+'</span>'
++ '<span class="count num">掲載 '+items.length+' 件</span></div>'
++ '<p class="note">'+mo.note+'</p>';
+if(items.length===0){
+html += '<p class="empty">この条件で確認できた発表はまだありません。</p>';
+}else{
+html += '<div class="colhead" aria-hidden="true"><span>実施日</span><span>会社・対象</span><span class="r">値上げ幅</span><span>分類</span></div>';
+items.forEach(function(it,i){
+var s = SRC[it.src];
+html += '<button class="item" type="button" aria-expanded="false" data-detail="'+mo.id+"-"+i+'">'
++ '<span class="date num">'+esc(it.d)+'<small>'+esc(it.basis)+'</small></span>'
++ '<span><span class="co">'+esc(it.co)+'</span><span class="what" style="display:block">'+esc(it.what)+'<span class="more">詳細・出典 ▾</span></span></span>'
++ '<span class="rate num'+((it.max&&it.max>=15)?" hot":"")+'">'+esc(it.rate)+'</span>'
++ '<span class="cat">'+esc(it.cat)+'</span></button>'
++ '<div class="detail" id="detail-'+mo.id+"-"+i+'">'
++ esc(it.co)+'／'+esc(it.what)+'。'+esc(it.d)+'（'+esc(it.basis)+'）から '+esc(it.rate)+'。'
++ 'メーカーの出荷・納品価格の改定が中心で、店頭価格は店ごとに異なる。<br>'
++ '出典：<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.label)+'</a></div>';
+});
+}
+html += '</section>';
+});
+listsEl.innerHTML = html;
+listsEl.querySelectorAll(".item").forEach(function(btn){
+btn.addEventListener("click",function(){
+var d = document.getElementById("detail-"+btn.getAttribute("data-detail"));
+var open = d.classList.toggle("open");
+btn.setAttribute("aria-expanded", open? "true": "false");
+});
+});
+}
+render();
+
+/* category counts on chips (0件のカテゴリも明示) */
+document.querySelectorAll("#chips .chip").forEach(function(c){
+  var cat = c.getAttribute("data-cat");
+  var n = cat==="all" ? DATA.length : DATA.filter(function(it){return it.cat===cat;}).length;
+  c.innerHTML += ' <span class="num" style="opacity:.55;font-weight:400">'+n+'</span>';
+});
+
+document.getElementById("chips").addEventListener("click",function(e){
+var b = e.target.closest(".chip"); if(!b) return;
+state.cat = b.getAttribute("data-cat");
+this.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed", c===b?"true":"false");});
+render();
+});
+document.getElementById("q").addEventListener("input",function(){ state.q = this.value.trim(); render();});
+document.getElementById("sortBtn").addEventListener("click",function(){
+state.sortRate =!state.sortRate;
+this.textContent = state.sortRate? "実施日順に戻す": "値上げ率順に並べる";
+render();
+});
+
+/* ranking: Dec–Feb, by max rate */
+(function(){
+var top = DATA.filter(function(it){return it.max && it.m!=="2027-03";})
+.sort(function(a,b){return b.max-a.max;}).slice(0,8);
+var when = {"2026-12":"12月","2027-01":"1月","2027-02":"2月"};
+document.getElementById("rankList").innerHTML = top.map(function(it,i){
+return '<li><span class="no">'+(i+1)+'</span>'
++ '<span><span class="co">'+esc(it.co)+'</span><span class="what" style="display:block">'+esc(it.what.split("。")[0])+'</span></span>'
++ '<span><span class="rate">+'+it.max+'％</span><span class="when" style="display:block">'+when[it.m]+'実施</span></span></li>';
+}).join("");
+})();
+
+/* monthly chart */
+(function(){
+var vals = [
+["1月",60,0],["2月",721,0],["3月",712,0],["4月",2838,0],["5月",84,0],["6月",1078,0],
+["7月",2664,0],["8月",2311,0],["9月",4965,0],["10月",3263,0],["11月",1505,0],["12月",167,0],
+["1月",1620,1],["2月",1725,1],["3月",329,1],["4月",470,1]
+];
+var W=320,H=190,base=158,top=14,max=4965,bw=W/vals.length;
+var s = '<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="currentColor" stroke-width="1" opacity=".55"/>';
+vals.forEach(function(v,i){
+var h = Math.max(2,(base-top)*v[1]/max), x = i*bw+2, y = base-h;
+var fill = v[2]? "var(--accent)": "currentColor";
+var op = v[2]? "1": (v[1]===max? ".9": ".38");
+s += '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw-4).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+fill+'" opacity="'+op+'"><title>'+(v[2]?"2027年":"2026年")+v[0]+" "+v[1].toLocaleString()+"品目</title></rect>";
+if(v[1]===max || (v[2]&&v[1]>1500)){
+s += '<text x="'+(x+bw/2-2).toFixed(1)+'" y="'+(y-4).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(v[2]?"var(--accent)":"currentColor")+'">'+v[1].toLocaleString()+'</text>';
+}
+if(i%2===0 || v[2]){
+s += '<text x="'+(x+bw/2-2).toFixed(1)+'" y="'+(base+14)+'" text-anchor="middle" font-size="8.5" fill="currentColor" opacity=".6">'+v[0].replace("月","")+'</text>';
+}
+});
+s += '<text x="0" y="'+(base+30)+'" font-size="9.5" fill="currentColor" opacity=".6">2026年</text>'
++ '<text x="'+(12*bw)+'" y="'+(base+30)+'" font-size="9.5" font-weight="700" fill="var(--accent)">2027年（判明分）</text>';
+document.getElementById("chart").innerHTML = s;
+})();
+</script>
+</body>
+</html>
